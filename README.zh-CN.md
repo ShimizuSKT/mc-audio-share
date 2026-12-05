@@ -1,4 +1,6 @@
-# MC Audio Share（Fabric 26.2，Windows 实验版）
+# MC Audio Share（Fabric 26.2 / 26.3，Windows 实验版）
+
+**26.3 主线版**使用原版 Simple Voice Chat，无双向延迟补丁。需要 Fabric Loader 0.19.5+、Fabric API 0.162.0+26.3+ 和 Simple Voice Chat 2.6.27+；构建命令为 `./gradlew.bat -p versions/26.3 jar englishJar`。下文的 26.2 参数仅适用于旧版。双向延迟实验代码保存在本地 `feature/bidirectional-delay` 分支。
 
 在游戏中按反斜杠（\\）打开界面，选择“全部系统声音”或筛选、切换到一个指定程序，调整分享音量后点击开始。按 F8 可快速开启或停止分享上次使用的音源；首次使用时默认分享除 Minecraft 外的系统声音。两个按键都能在游戏键位设置中修改。分享声音通过 Simple Voice Chat 的 `MergeClientSoundEvent` 混入麦克风帧，玩家说话和分享声音可同时存在；不启动独立进程，也不需要额外服务器插件。关闭设置界面不会停止分享。
 
@@ -23,3 +25,4 @@ v0.1.6 将同一可执行文件的多个进程合并为一个程序选项，优�
 v0.1.7 程序列表只展示有可见顶层窗口的程序，排除大部分后台服务、辅助工具和隐藏窗口；同一程序仍只显示一个选项，并优先选择有可见窗口的进程树。
 
 本次仅做编译和打包检查，不进入游戏环境测试。当前工作环境的 Gradle Loom 在写入 Minecraft 缓存 JAR 时遇到 Windows `AccessDeniedException`，交付 JAR 是以已缓存的 26.2 依赖直接编译 Java，并封装仓库自带 DLL。请按实际游戏测试结果反馈。
+

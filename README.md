@@ -10,7 +10,7 @@ A Windows x64 client-side Fabric mod for Minecraft 26.2 and 26.3. It captures al
 
 ## Installation
 
-Install Minecraft 26.2, Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2+, and a compatible Simple Voice Chat mod (API 2.6.20+). Put **one** MC Audio Share JAR in the client `mods` folder: Chinese (`-zh`) or English (`-en`). They share the same mod ID and cannot be installed together. Press **Backslash (\\)** to open the sharing screen or **F8** to start/stop sharing the last used source. Both keys can be changed in Minecraft's Controls settings.
+For Minecraft 26.3, install Fabric Loader 0.19.5+, Fabric API 0.162.0+26.3+, and the original Simple Voice Chat mod with API 2.6.27+. The 26.2 build remains under `versions/26.2`. Put **one** MC Audio Share JAR in the client `mods` folder: Chinese or English (`-en`). They share the same mod ID and cannot be installed together. Press **Backslash (\\)** to open the sharing screen or **F8** to start/stop sharing the last used source. Both keys can be changed in Minecraft's Controls settings.
 
 The English JAR uses English UI text even when Minecraft is set to another language. Both JARs include the same icons and native Windows audio-capture component.
 
@@ -22,7 +22,7 @@ The project targets Java 25 and uses the Gradle wrapper. The native Windows x64 
 ./gradlew.bat -p versions/26.3 jar englishJar
 ```
 
-The regular Loom `remapJar` output is the Chinese package. `englishJar` repackages that remapped JAR with English-only text and keybinding resources. The files are produced under `versions/26.2/build/libs/`.
+The `jar` output is the Chinese package. `englishJar` repackages it with English-only text and keybinding resources. The files are produced under `versions/26.3/build/libs/`.
 
 Native bridge source: [`native/windows/loopback.cpp`](native/windows/loopback.cpp). It uses the Windows WASAPI Process Loopback API.
 

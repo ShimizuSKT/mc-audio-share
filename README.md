@@ -1,6 +1,8 @@
 # MC Audio Share
 
-A Windows x64 client-side Fabric mod for Minecraft 26.2. It captures all system audio (excluding Minecraft) or audio from a selected application and mixes it into [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) alongside the microphone. No separate helper program or server plugin is needed.
+**26.3 mainline:** Uses the original Simple Voice Chat. Install Fabric Loader 0.19.5+, Fabric API 0.162.0+26.3+, and Simple Voice Chat 2.6.27+; build with `./gradlew.bat -p versions/26.3 jar englishJar`. The bidirectional delay experiment is preserved on the local `feature/bidirectional-delay` branch.
+
+A Windows x64 client-side Fabric mod for Minecraft 26.2 and 26.3. It captures all system audio (excluding Minecraft) or audio from a selected application and mixes it into [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) alongside the microphone. No separate helper program or server plugin is needed.
 
 **Status:** experimental. The packages are compiled and inspected, but not tested in-game. Windows 10 build 20348 or newer is required; macOS is not supported yet.
 
@@ -17,7 +19,7 @@ The English JAR uses English UI text even when Minecraft is set to another langu
 The project targets Java 25 and uses the Gradle wrapper. The native Windows x64 DLL is checked in so ordinary Java builds do not require a C++ compiler.
 
 ```powershell
-./gradlew.bat -p versions/26.2 build englishJar
+./gradlew.bat -p versions/26.3 jar englishJar
 ```
 
 The regular Loom `remapJar` output is the Chinese package. `englishJar` repackages that remapped JAR with English-only text and keybinding resources. The files are produced under `versions/26.2/build/libs/`.
@@ -35,3 +37,4 @@ Native bridge source: [`native/windows/loopback.cpp`](native/windows/loopback.cp
 Licensed under MIT; see [LICENSE](LICENSE).
 
 Vibe coding content included.
+
